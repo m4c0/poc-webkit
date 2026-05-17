@@ -25,7 +25,11 @@ static void run() {
   if (!name) name = info[@"CFBundleName"];
   if (!name) name = @"App";
 
-  POCView * v = [POCView new];
+  WKWebViewConfiguration * config = [WKWebViewConfiguration new];
+  config.websiteDataStore = [WKWebsiteDataStore nonPersistentDataStore];
+
+  POCView * v = [[POCView alloc] initWithFrame:CGRectMake(0, 0, 0, 0)
+                                 configuration:config];
 
   NSURL * url = [NSURL URLWithString:@"https://duck.ai"];
   NSURLRequest * req = [NSURLRequest requestWithURL:url];
