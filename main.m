@@ -25,8 +25,11 @@ static void run() {
   if (!name) name = info[@"CFBundleName"];
   if (!name) name = @"App";
 
+  WKWebsiteDataStore * store = [WKWebsiteDataStore nonPersistentDataStore];
+
   WKWebViewConfiguration * config = [WKWebViewConfiguration new];
-  config.websiteDataStore = [WKWebsiteDataStore nonPersistentDataStore];
+  config.websiteDataStore = store;
+  config.limitsNavigationsToAppBoundDomains = YES;
 
   POCView * v = [[POCView alloc] initWithFrame:CGRectMake(0, 0, 0, 0)
                                  configuration:config];
