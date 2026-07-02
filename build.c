@@ -34,7 +34,7 @@ int main(int argc, char ** argv) {
   mkdir("poc-webkit.app/Contents", 0777);
   mkdir("poc-webkit.app/Contents/MacOS", 0777);
 
-  EX("main");
+  EX("duck-ai");
 
   return 0;
 }
