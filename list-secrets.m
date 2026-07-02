@@ -12,13 +12,14 @@ int main(int argc, char ** argv) {
     (id)kSecAttrServer         : @(argv[1]),
     (id)kSecAttrProtocol       : (id)kSecAttrProtocolHTTPS,
     (id)kSecReturnAttributes   : @YES,
-    (id)kSecReturnData         : @YES,
+    (id)kSecReturnData         : @NO,
     (id)kSecMatchLimit         : (id)kSecMatchLimitAll,
     (id)kSecAttrSynchronizable : (id)kSecAttrSynchronizableAny,
   };
 
   CFTypeRef result = NULL;
 
+  // TODO: this might require the com.apple.developer.web-browser entitlement
   OSStatus status = SecItemCopyMatching((__bridge CFDictionaryRef)query, &result);
   if (status != errSecSuccess) {
     NSLog(@"SecItemCopyMatching failed: %d", status);
