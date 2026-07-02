@@ -24,6 +24,8 @@
 @implementation POCAppDelegate
 - (void)applicationWillTerminate:(NSApplication *)app {
   NSLog(@"T");
+
+  // [WKWebsiteDataStore removeDataStoreForIdentifier:uuid completionHandler:^(NSError * e) {}];
 }
 - (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)app {
   return YES;
@@ -46,8 +48,9 @@
   }];
   all = [NSSet setWithObject:WKWebsiteDataTypeLocalStorage];
   [webView.configuration.websiteDataStore fetchDataOfTypes:all
-                                      completionHandler:^(NSData * d, NSError * err) {
+                                         completionHandler:^(NSData * d, NSError * err) {
     NSLog(@"FD %@ %@", d, err);
+    // TODO: store unsafely then read when app starts?
   }];
   [webView evaluateJavaScript:@"document.cookie"
             completionHandler:^(id o, NSError * e) {
@@ -57,8 +60,13 @@
 - (void)viewDidLoad {
   NSLog(@"load");
 
-  WKWebsiteDataStore * store = [WKWebsiteDataStore nonPersistentDataStore];
+  //WKWebsiteDataStore * store = [WKWebsiteDataStore nonPersistentDataStore];
   //WKWebsiteDataStore * store = [WKWebsiteDataStore defaultDataStore];
+  
+  NSUUID * uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555555"];
+  WKWebsiteDataStore * store = [WKWebsiteDataStore dataStoreForIdentifier:uuid];
+  //[store restoreData:nsdata completionHandler:^(NSError * e) {}];
+
   [store.httpCookieStore addObserver:self];
 
   WKWebViewConfiguration * config = [WKWebViewConfiguration new];
