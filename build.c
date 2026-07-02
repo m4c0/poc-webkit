@@ -37,6 +37,7 @@ int main(int argc, char ** argv) {
   // TODO: test if different executables in the same "bundle" share cookies/storage
 
   EX("duck-ai");
+  EX("instagram");
   EX("list-secrets");
 
   return 0;
