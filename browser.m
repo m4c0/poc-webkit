@@ -21,8 +21,9 @@
   config.websiteDataStore = store;
   config.limitsNavigationsToAppBoundDomains = YES;
 
-  POCView * v = [[POCView alloc] initWithFrame:CGRectMake(0, 0, 600, 800)
+  POCView * v = [[POCView alloc] initWithFrame:CGRectZero
                                  configuration:config];
+  v.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
   self.view = v;
 }
 - (void)viewDidAppear {
