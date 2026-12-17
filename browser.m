@@ -25,9 +25,6 @@
                                  configuration:config];
   v.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
   self.view = v;
-}
-- (void)viewDidAppear {
-  WKWebView * v = (WKWebView *)self.view;
 
   NSURLRequest * req = [NSURLRequest requestWithURL:self.url];
   [v loadRequest:req];
