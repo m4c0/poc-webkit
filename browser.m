@@ -49,7 +49,7 @@
   NSWindow * w = [NSWindow new];
   w.contentViewController = vc;
   w.delegate = self;
-  w.styleMask = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;
+  w.styleMask = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
   w.title = vc.title;
 
   if (!self.windows) self.windows = [NSMutableDictionary new];
