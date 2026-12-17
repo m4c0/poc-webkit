@@ -50,6 +50,7 @@
   w.contentViewController = vc;
   w.delegate = self;
   w.styleMask = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;
+  w.title = vc.title;
 
   if (!self.windows) self.windows = [NSMutableDictionary new];
   self.windows[vc.uuid] = w;
@@ -62,12 +63,14 @@
 }
 - (void)session1:(id)evt {
   POCViewController * vc = [POCViewController new];
+  vc.title = @"Session 1";
   vc.uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555555"];
   vc.url = [NSURL URLWithString:@"https://duck.ai"];
   [self createSession:vc];
 }
 - (void)session2:(id)evt {
   POCViewController * vc = [POCViewController new];
+  vc.title = @"Session 2";
   vc.uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555556"];
   vc.url = [NSURL URLWithString:@"https://duck.ai"];
   [self createSession:vc];
