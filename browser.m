@@ -8,23 +8,14 @@
   return YES;
 }
 @end
-@interface POCAppDelegate : NSObject<NSApplicationDelegate>
-@end
-@implementation POCAppDelegate
-- (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)app {
-  return YES;
-}
-@end
 
-@interface POCViewController : NSViewController<WKHTTPCookieStoreObserver,WKNavigationDelegate>
+@interface POCViewController : NSViewController
+@property (nonatomic,strong) NSUUID * uuid;
+@property (nonatomic,strong) NSURL * url;
 @end
 @implementation POCViewController
-- (void)dump {
-}
 - (void)viewDidLoad {
-  NSUUID * uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555556"];
-  WKWebsiteDataStore * store = [WKWebsiteDataStore dataStoreForIdentifier:uuid];
-  [store.httpCookieStore addObserver:self];
+  WKWebsiteDataStore * store = [WKWebsiteDataStore dataStoreForIdentifier:self.uuid];
 
   WKWebViewConfiguration * config = [WKWebViewConfiguration new];
   config.websiteDataStore = store;
@@ -35,37 +26,21 @@
   self.view = v;
 }
 - (void)viewDidAppear {
-  NSLog(@"appear");
   WKWebView * v = (WKWebView *)self.view;
 
-  v.navigationDelegate = self;
-
-  NSURL * url = [NSURL URLWithString:@"https://duck.ai"];
-  NSURLRequest * req = [NSURLRequest requestWithURL:url];
+  NSURLRequest * req = [NSURLRequest requestWithURL:self.url];
   [v loadRequest:req];
 }
-- (void)viewWillDisappear {
-  NSLog(@"W %@", self.view);
-  [self dump];
-}
-- (void)viewDidDisappear {
-  NSLog(@"D %@", self.view);
-  [self dump];
-}
-- (void)cookiesDidChangeInCookieStore:(WKHTTPCookieStore *)cookieStore {
-  NSLog(@"C %@", self.view);
-  [self dump];
-}
-- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation {
-  NSLog(@"N %@", self.view);
-  [self dump];
-}
-
 @end
 
-static void run() {
-  POCViewController * vc = [POCViewController new];
+@interface POCAppDelegate : NSObject<NSApplicationDelegate>
+@end
+@implementation POCAppDelegate
+- (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)app {
+  return YES;
+}
 
+- (void)createSession:(POCViewController *)vc {
   NSWindow * w = [NSWindow new];
   w.contentViewController = vc;
   w.styleMask = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;
@@ -75,9 +50,37 @@ static void run() {
   [w setFrame:frect display:YES];
   [w center];
   [w makeKeyAndOrderFront:w];
+}
+- (void)session1:(id)evt {
+  POCViewController * vc = [POCViewController new];
+  vc.uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555555"];
+  vc.url = [NSURL URLWithString:@"https://duck.ai"];
+  [self createSession:vc];
+}
+- (void)session2:(id)evt {
+  POCViewController * vc = [POCViewController new];
+  vc.uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555556"];
+  vc.url = [NSURL URLWithString:@"https://duck.ai"];
+  [self createSession:vc];
+}
+@end
 
+static void run() {
   // Apple menu
   NSMenu * menu = [NSMenu new];
+
+  [menu       addItem:[[NSMenuItem alloc]
+        initWithTitle:@"Session 1"
+               action:@selector(session1:)
+        keyEquivalent:@""]];
+
+  [menu       addItem:[[NSMenuItem alloc]
+        initWithTitle:@"Session 2"
+               action:@selector(session2:)
+        keyEquivalent:@""]];
+
+  [menu addItem:[NSMenuItem separatorItem]];
+
   [menu       addItem:[[NSMenuItem alloc]
         initWithTitle:@"Quit POC"
                action:@selector(terminate:)
