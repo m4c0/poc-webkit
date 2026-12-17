@@ -61,35 +61,31 @@
   [w center];
   [w makeKeyAndOrderFront:w];
 }
-- (void)session1:(id)evt {
+- (void)openSession:(NSMenuItem *)sender {
+  NSArray * tuple = sender.representedObject;
+
   POCViewController * vc = [POCViewController new];
-  vc.title = @"Session 1";
-  vc.uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555555"];
-  vc.url = [NSURL URLWithString:@"https://duck.ai"];
-  [self createSession:vc];
-}
-- (void)session2:(id)evt {
-  POCViewController * vc = [POCViewController new];
-  vc.title = @"Session 2";
-  vc.uuid = [[NSUUID alloc] initWithUUIDString:@"11111111-2222-3333-4444-555555555556"];
-  vc.url = [NSURL URLWithString:@"https://duck.ai"];
+  vc.title = tuple[0];
+  vc.uuid = [[NSUUID alloc] initWithUUIDString:tuple[1]];
+  vc.url = [NSURL URLWithString:tuple[2]];
   [self createSession:vc];
 }
 @end
+
+static NSMenuItem * create_menu_item(NSString * title, NSString * uuid, NSString * url) {
+  NSMenuItem * item = [[NSMenuItem alloc] initWithTitle:title
+                                                 action:@selector(openSession:)
+                                          keyEquivalent:@""];
+  item.representedObject = @[title, uuid, url];
+  return item;
+}
 
 static void run() {
   // Apple menu
   NSMenu * menu = [NSMenu new];
 
-  [menu       addItem:[[NSMenuItem alloc]
-        initWithTitle:@"Session 1"
-               action:@selector(session1:)
-        keyEquivalent:@""]];
-
-  [menu       addItem:[[NSMenuItem alloc]
-        initWithTitle:@"Session 2"
-               action:@selector(session2:)
-        keyEquivalent:@""]];
+  [menu addItem:create_menu_item(@"Session 1", @"11111111-2222-3333-4444-555555555555", @"https://duck.ai")];
+  [menu addItem:create_menu_item(@"Session 2", @"11111111-2222-3333-4444-555555555556", @"https://duck.ai")];
 
   [menu addItem:[NSMenuItem separatorItem]];
 
