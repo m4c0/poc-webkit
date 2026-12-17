@@ -31,17 +31,28 @@
 }
 @end
 
-@interface POCAppDelegate : NSObject<NSApplicationDelegate>
+@interface POCAppDelegate : NSObject<NSApplicationDelegate,NSWindowDelegate>
+@property (nonatomic,strong) NSMutableDictionary * windows;
 @end
 @implementation POCAppDelegate
-- (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)app {
-  return YES;
+- (BOOL)windowShouldClose:(NSWindow *)w {
+  [w orderOut:nil];
+  return NO;
 }
 
 - (void)createSession:(POCViewController *)vc {
+  if (self.windows[vc.uuid]) {
+    [self.windows[vc.uuid] makeKeyAndOrderFront:self.windows[vc.uuid]];
+    return;
+  }
+
   NSWindow * w = [NSWindow new];
   w.contentViewController = vc;
+  w.delegate = self;
   w.styleMask = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;
+
+  if (!self.windows) self.windows = [NSMutableDictionary new];
+  self.windows[vc.uuid] = w;
 
   NSRect crect = NSMakeRect(0, 0, 600, 800);
   NSRect frect = [w frameRectForContentRect:crect];
