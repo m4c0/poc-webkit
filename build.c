@@ -37,6 +37,7 @@ static int run(char ** args) {
 int main(int argc, char ** argv) {
   if (argc != 1) return (usage(), 1);
 
+  EX("browser");
   EX("duck-ai");
   EX("instagram");
   EX("list-secrets");
