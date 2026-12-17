@@ -25,16 +25,17 @@ static int run(char ** args) {
   return 1;
 }
 #define RUN(...) do { char * args[] = { __VA_ARGS__, 0 }; if (run(args)) return 1; } while (0)
-#define EX(x) RUN("clang", "-Wall", "-framework", "AppKit", "-framework", "WebKit", "-framework", "Security", "-o", "poc-webkit.app/Contents/MacOS/"x, x".m");
+
+#define EX(x) \
+  mkdir("pwk-"x".app", 0777); \
+  mkdir("pwk-"x".app/Contents", 0777); \
+  mkdir("pwk-"x".app/Contents/MacOS", 0777); \
+  RUN("cp", "info.plist", "pwk-"x".app/Contents/Info.plist"); \
+  RUN("sed", "-i", "", "-e", "s/%APP%/"x"/g", "pwk-"x".app/Contents/Info.plist"); \
+  RUN("clang", "-fmodules", "-Wall", "-framework", "AppKit", "-framework", "WebKit", "-framework", "Security", "-o", "pwk-"x".app/Contents/MacOS/main", x".m");
 
 int main(int argc, char ** argv) {
   if (argc != 1) return (usage(), 1);
-
-  mkdir("poc-webkit.app", 0777);
-  mkdir("poc-webkit.app/Contents", 0777);
-  mkdir("poc-webkit.app/Contents/MacOS", 0777);
-
-  // TODO: test if different executables in the same "bundle" share cookies/storage
 
   EX("duck-ai");
   EX("instagram");
